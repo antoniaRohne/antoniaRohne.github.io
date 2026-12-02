@@ -12,6 +12,15 @@
     return node;
   };
 
+  // Image with optional fallback (e.g. remote store icon -> local copy)
+  const withFallback = (img, fallback) => {
+    if (!fallback) return img;
+    img.addEventListener("error", () => {
+      if (img.src.indexOf(fallback) === -1) img.src = fallback;
+    });
+    return img;
+  };
+
   const games = data.games.filter((g) => g.playables && g.playables.length);
 
   // Hero stats
@@ -28,9 +37,9 @@
     });
   }
 
-  const tile = (tag, name, iconSrc) => {
+  const tile = (tag, name, iconSrc, fallback) => {
     const t = el(tag, "game-tile");
-    const img = el("img");
+    const img = withFallback(el("img"), fallback);
     img.src = iconSrc;
     img.alt = "";
     img.loading = "lazy";
@@ -41,7 +50,7 @@
   // Game navigation tiles – jump to the game's section
   games.forEach((game) => {
     if (!navRoot) return;
-    const t = tile("a", game.name, game.icon);
+    const t = tile("a", game.name, game.icon, game.iconFallback);
     t.href = "#" + game.id;
     t.addEventListener("click", (e) => {
       const target = document.getElementById(game.id);
@@ -62,7 +71,7 @@
     section.id = game.id;
 
     const head = el("header", "game-head");
-    const icon = el("img", "game-icon");
+    const icon = withFallback(el("img", "game-icon"), game.iconFallback);
     icon.src = game.icon;
     icon.alt = game.name + " icon";
     const titles = el("div", "game-head-text");
@@ -86,7 +95,8 @@
       img.src = p.thumb || game.icon;
       img.alt = game.name + " – " + p.title;
       img.addEventListener("error", () => {
-        if (img.src.indexOf(game.icon) === -1) img.src = game.icon;
+        const fb = game.iconFallback || game.icon;
+        if (img.src.indexOf(fb) === -1) img.src = fb;
       });
       btn.append(img, el("span", "play-label", "Play"));
       if (p.badge) btn.append(el("span", "kpi-badge", p.badge));
@@ -104,7 +114,7 @@
 
   // Further games
   (data.furtherGames || []).forEach((g) => {
-    if (furtherRoot) furtherRoot.append(tile("li", g.name, g.icon));
+    if (furtherRoot) furtherRoot.append(tile("li", g.name, g.icon, g.iconFallback));
   });
 
   // Dialog

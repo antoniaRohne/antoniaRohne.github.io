@@ -10,9 +10,10 @@ window.PORTFOLIO = {
   games: [
     {
       id: "twda",
-      name: "The Walking Dead: Aftermath",
+      name: "Walking Dead: Aftermath",
       studio: "Swift Games",
-      icon: "playables/Icons/TWDA.webp",
+      icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/03/4c/da/034cdabb-3ee1-a374-c2c6-e01b95fcab41/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      iconFallback: "playables/Icons/TWDA.webp",
       tags: ["Survival", "3D"],
       playables: [
         {
