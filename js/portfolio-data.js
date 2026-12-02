@@ -9,6 +9,80 @@
 window.PORTFOLIO = {
   games: [
     {
+      id: "twda",
+      name: "The Walking Dead: Aftermath",
+      studio: "Swift Games",
+      icon: "playables/Icons/TWDA.webp",
+      tags: ["Survival", "3D"],
+      playables: [
+        {
+          title: "Character Swipe 3D",
+          file: "playables/TWDA_P-CID-8-1_Swipe3D_Antonia_Applovin.html",
+          thumb: "playables/screenshots/TWDA-5.webp",
+          description: "",
+          badge: ""
+        },
+        {
+          title: "Core Choice – Upgrade Pick",
+          file: "playables/TWDA_P-CID-5-4_CoreChoice_Daryl_Antonia_Applovin.html",
+          thumb: "playables/screenshots/TWDA-1.webp",
+          description: "",
+          badge: ""
+        },
+        {
+          title: "Camp Under Siege – Orbit Axe",
+          file: "playables/TWDA_P-CID-12-5_CampUnderSiege_OrbitAxe_Antonia_Applovin.html",
+          thumb: "playables/screenshots/TWDA-2.webp",
+          description: "",
+          badge: ""
+        },
+        {
+          title: "Ammo Shortage",
+          file: "playables/TWDA_P-CID-13-5_AmmoShortage_Simple_Antonia_Applovin.html",
+          thumb: "playables/screenshots/TWDA-3.webp",
+          description: "",
+          badge: ""
+        },
+        {
+          title: "Core Loop – Farm Level",
+          file: "playables/TWDA_P-CID-3-6_CoreNew_FarmLevelAmount_Antonia_Applovin.html",
+          thumb: "playables/screenshots/TWDA-4.webp",
+          description: "",
+          badge: ""
+        }
+      ]
+    },
+    {
+      id: "bh",
+      name: "Baseball Hits 26",
+      studio: "Swift Games",
+      icon: "playables/Icons/BH.webp",
+      tags: ["Sports", "3D"],
+      playables: [
+        {
+          title: "Underdog – Bottom of the 9th",
+          file: "playables/BH_P-CID-18-1_Underdog_Antonia_Applovin.html",
+          thumb: "playables/screenshots/BH-1.webp",
+          description: "",
+          badge: ""
+        },
+        {
+          title: "Cal Raleigh Batting",
+          file: "playables/BH_P-CID-5-6_CalRaleighBatting_BaseSingle_Antonia_Applovin.html",
+          thumb: "playables/screenshots/BH-3.webp",
+          description: "",
+          badge: ""
+        },
+        {
+          title: "Cal Raleigh Batting – No Replay",
+          file: "playables/BH_P-CID-5-5_CalRaleighBatting_BaseNoReplay_Antonia_Applovin.html",
+          thumb: "playables/screenshots/BH-2.webp",
+          description: "",
+          badge: ""
+        }
+      ]
+    },
+    {
       id: "imt",
       name: "Idle Miner Tycoon",
       studio: "Kolibri Games",
@@ -99,7 +173,6 @@ window.PORTFOLIO = {
   furtherGames: [
     { name: "Idle Firefighter Tycoon", icon: "playables/Icons/IFF.webp" },
     { name: "Idle Junkyard Tycoon", icon: "playables/Icons/IJT.webp" },
-    { name: "Heroes vs Hordes", icon: "playables/Icons/HvH.webp" },
-    { name: "Baseball Hits 26", icon: "playables/Icons/BH.webp" }
+    { name: "Heroes vs Hordes", icon: "playables/Icons/HvH.webp" }
   ]
 };
