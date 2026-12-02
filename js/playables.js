@@ -116,9 +116,13 @@
   (data.furtherGames || []).forEach((g) => {
     if (!furtherRoot) return;
     const t = tile("li", g.name, g.icon, g.iconFallback);
-    if (g.wip) {
-      t.classList.add("is-wip");
-      t.append(el("em", "wip-badge", "Work in progress"));
+    if (g.prototype) {
+      t.classList.add("is-proto");
+      const img = t.querySelector("img");
+      const wrap = el("span", "tile-icon");
+      img.replaceWith(wrap);
+      wrap.append(img, el("em", "proto-ribbon", "Prototype"));
+      t.title = g.name + " – unreleased prototype";
     }
     furtherRoot.append(t);
   });

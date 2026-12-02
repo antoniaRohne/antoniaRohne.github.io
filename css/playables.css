@@ -299,22 +299,52 @@ a.game-tile:focus-visible {
   opacity: 0.85;
 }
 
-.game-tile.is-wip img {
-  filter: saturate(0.7);
+.tile-icon {
+  position: relative;
+  display: block;
+  border-radius: 20px;
+  overflow: hidden;
 }
 
-.wip-badge {
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px dashed rgba(251, 191, 36, 0.6);
-  color: var(--amber);
+.game-tile.is-proto .tile-icon img {
+  display: block;
+  filter: grayscale(1) brightness(0.75);
+  box-shadow: none;
+}
+
+.game-tile.is-proto > span:last-child {
+  color: var(--muted);
+}
+
+.proto-ribbon {
+  position: absolute;
+  top: 14px;
+  right: -30px;
+  width: 120px;
+  transform: rotate(35deg);
+  padding: 3px 0;
+  background: #e11d48;
+  color: #fff;
   font-family: var(--display);
   font-style: normal;
-  font-weight: 700;
-  font-size: 0.62rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
   text-align: center;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 600px) {
+  .tile-icon {
+    border-radius: 16px;
+  }
+
+  .proto-ribbon {
+    top: 10px;
+    right: -34px;
+    font-size: 0.52rem;
+  }
 }
 
 /* ---------- Game sections ---------- */

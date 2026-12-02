@@ -5,7 +5,7 @@
 //   thumb       – 9:16 screenshot (optional, falls back to the game icon)
 //   description – one line about the mechanic (optional)
 //   badge       – short KPI highlight, e.g. "6+ months live · Top creative" (optional)
-// furtherGames: { name, icon, wip } – wip: true shows a "Work in progress" label
+// furtherGames: { name, icon, prototype } – prototype: true shows a greyed icon with a "Prototype" ribbon
 
 window.PORTFOLIO = {
   "games": [
@@ -182,12 +182,12 @@ window.PORTFOLIO = {
     {
       "name": "Idle Airport Tycoon",
       "icon": "playables/Icons/IAT.webp",
-      "wip": true
+      "prototype": true
     },
     {
       "name": "Idle Space Station",
       "icon": "playables/Icons/ISS.webp",
-      "wip": true
+      "prototype": true
     }
   ]
 };
