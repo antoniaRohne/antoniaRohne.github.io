@@ -114,7 +114,13 @@
 
   // Further games
   (data.furtherGames || []).forEach((g) => {
-    if (furtherRoot) furtherRoot.append(tile("li", g.name, g.icon, g.iconFallback));
+    if (!furtherRoot) return;
+    const t = tile("li", g.name, g.icon, g.iconFallback);
+    if (g.wip) {
+      t.classList.add("is-wip");
+      t.append(el("em", "wip-badge", "Work in progress"));
+    }
+    furtherRoot.append(t);
   });
 
   // Dialog

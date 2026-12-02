@@ -299,6 +299,24 @@ a.game-tile:focus-visible {
   opacity: 0.85;
 }
 
+.game-tile.is-wip img {
+  filter: saturate(0.7);
+}
+
+.wip-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px dashed rgba(251, 191, 36, 0.6);
+  color: var(--amber);
+  font-family: var(--display);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
 /* ---------- Game sections ---------- */
 
 .game-section {
