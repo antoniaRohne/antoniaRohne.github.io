@@ -84,6 +84,36 @@ window.PORTFOLIO = {
       ]
     },
     {
+      id: "hvh",
+      name: "Heroes vs Hordes",
+      studio: "Swift Games",
+      icon: "playables/Icons/HvH.webp",
+      tags: ["Survival", "Arcade", "3D"],
+      playables: [
+        {
+          title: "Base Danger",
+          file: "playables/HvH_P-CID-77-2_BaseDanger3D_Base_Antonia_unityads.html",
+          thumb: "playables/screenshots/HvH-1.webp",
+          description: "",
+          badge: ""
+        },
+        {
+          title: "Arcade Sell – Mage",
+          file: "playables/HvH_P-CID-75-22_ArcadeSell3D_Mage_Antonia_unityads.html",
+          thumb: "playables/screenshots/HvH-2.webp",
+          description: "",
+          badge: ""
+        },
+        {
+          title: "Arcade Sell – Farm Reskin",
+          file: "playables/HvH_P-CID-75-8_ArcadeSell3D_FarmReskin_Antonia_unityads.html",
+          thumb: "playables/screenshots/HvH-3.webp",
+          description: "",
+          badge: ""
+        }
+      ]
+    },
+    {
       id: "imt",
       name: "Idle Miner Tycoon",
       studio: "Kolibri Games",
@@ -141,7 +171,6 @@ window.PORTFOLIO = {
   // Games worked on without a playable on this page
   furtherGames: [
     { name: "Idle Firefighter Tycoon", icon: "playables/Icons/IFF.webp" },
-    { name: "Idle Junkyard Tycoon", icon: "playables/Icons/IJT.webp" },
-    { name: "Heroes vs Hordes", icon: "playables/Icons/HvH.webp" }
+    { name: "Idle Junkyard Tycoon", icon: "playables/Icons/IJT.webp" }
   ]
 };
