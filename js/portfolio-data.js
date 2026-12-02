@@ -135,38 +135,6 @@ window.PORTFOLIO = {
           badge: ""
         }
       ]
-    },
-    {
-      id: "iat",
-      name: "Idle Airport Tycoon",
-      studio: "Kolibri Games",
-      icon: "playables/screenshots/IAT-1.webp",
-      tags: ["Idle", "3D"],
-      playables: [
-        {
-          title: "Airport Security",
-          file: "playables/IAT_P-CID-33_P-SUB-1_P-AN-AR_AirportSecurity_unityads.html",
-          thumb: "playables/screenshots/IAT-1.webp",
-          description: "",
-          badge: ""
-        }
-      ]
-    },
-    {
-      id: "iss",
-      name: "Idle Space Station",
-      studio: "Kolibri Games",
-      icon: "playables/screenshots/ISS-1.webp",
-      tags: ["Idle", "Arcade"],
-      playables: [
-        {
-          title: "Arcade Station Mining",
-          file: "playables/ISS_P-CID-34_P-SUB-1_P-AN-AR_ArcadeStationMining_unityads.html",
-          thumb: "playables/screenshots/ISS-1.webp",
-          description: "",
-          badge: ""
-        }
-      ]
     }
   ],
 
