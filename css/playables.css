@@ -215,31 +215,91 @@ h1 {
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
-.playables-grid {
-  display: grid;
-  gap: 18px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
 }
 
-.playable-slot {
+.hero-stat {
+  display: grid;
+  min-width: 96px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.hero-stat strong {
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.hero-stat span {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+}
+
+.game-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 2px;
+  margin-bottom: 14px;
+  scrollbar-width: none;
+}
+
+.game-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.game-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(10, 17, 38, 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.game-chip:hover,
+.game-chip:focus {
+  color: #fff;
+  text-decoration: none;
+  border-color: var(--accent);
+}
+
+.game-chip img {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.game-section {
   border: 1px solid var(--card-border);
   background: var(--card);
-  border-radius: 20px;
+  border-radius: 22px;
   box-shadow: 0 16px 35px rgba(0, 0, 0, 0.34);
+  margin-bottom: 20px;
   overflow: hidden;
+  scroll-margin-top: 64px;
   animation: rise-in 0.5s ease both;
-}
-
-.playable-slot:nth-child(2) {
-  animation-delay: 0.05s;
-}
-
-.playable-slot:nth-child(3) {
-  animation-delay: 0.1s;
-}
-
-.playable-slot:nth-child(4) {
-  animation-delay: 0.15s;
 }
 
 @keyframes rise-in {
@@ -253,57 +313,78 @@ h1 {
   }
 }
 
-.slot-header {
-  padding: 14px 14px 12px;
+.game-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.slot-header h2 {
-  margin: 0;
-  font-size: 1.45rem;
-}
-
-.game-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.game-title span {
-  font-weight: 900;
-  font-size: 1.5rem;
-  letter-spacing: 0.01em;
+  gap: 14px;
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .game-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  border-radius: 14px;
   object-fit: cover;
   border: 1px solid rgba(255, 255, 255, 0.26);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.34);
 }
 
-.thumb-grid {
+.game-name {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+
+.game-meta {
   display: flex;
-  flex-wrap: nowrap;
-  gap: 12px;
-  padding: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+.meta-studio {
+  color: var(--text-soft);
+  margin-right: 4px;
+}
+
+.tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(103, 232, 249, 0.12);
+  border: 1px solid rgba(103, 232, 249, 0.35);
+  color: #cffafe;
+}
+
+.tag-count {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #fde68a;
+}
+
+.card-row {
+  display: flex;
+  gap: 16px;
+  padding: 16px 18px 20px;
   overflow-x: auto;
-  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.playable-card {
+  width: 180px;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
 }
 
 .playable-thumb {
   position: relative;
-  width: 160px;
-  flex: 0 0 auto;
-  border: 2px solid #ffffff;
-  border-radius: 14px;
+  display: block;
+  width: 100%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
   padding: 0;
   background: rgba(15, 23, 42, 0.75);
   overflow: hidden;
@@ -311,46 +392,82 @@ h1 {
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.playable-thumb::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 46px;
-  height: 46px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.62) url("../playables/Icons/Play.webp") center/60% no-repeat;
-  pointer-events: none;
-}
-
-.playable-thumb:hover {
-  transform: translateY(-2px);
-  border-color: rgba(103, 232, 249, 0.9);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
-}
-
 .playable-thumb img {
   width: 100%;
   aspect-ratio: 9 / 16;
   object-fit: cover;
   display: block;
+  transition: transform 0.3s ease;
 }
 
-.playable-still {
-  width: 160px;
-  flex: 0 0 auto;
-  aspect-ratio: 9 / 16;
-  object-fit: cover;
-  display: block;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 14px;
-  background: rgba(15, 23, 42, 0.65);
-  cursor: pointer;
+.playable-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(2, 6, 23, 0.75), transparent 45%);
+  pointer-events: none;
 }
 
-.full-width {
-  grid-column: 1 / -1;
+.play-label {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px 6px 34px;
+  border-radius: 999px;
+  background: var(--accent) url("../playables/Icons/Play.webp") 10px center / 16px no-repeat;
+  color: #04111d;
+  font-weight: 800;
+  font-size: 0.85rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.kpi-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.92);
+  color: #1c1003;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.playable-thumb:hover,
+.playable-thumb:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4);
+  outline: none;
+}
+
+.playable-thumb:hover img {
+  transform: scale(1.04);
+}
+
+.card-body {
+  padding: 10px 2px 0;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  font-family: inherit;
+}
+
+.card-desc {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-soft);
 }
 
 .playable-dialog {
@@ -373,8 +490,15 @@ h1 {
   padding: 10px 14px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
+  gap: 10px;
+}
+
+.dialog-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-soft);
 }
 
 .btn-close {
@@ -395,15 +519,7 @@ h1 {
   background: #fff;
 }
 
-#dialogImage {
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  height: auto;
-  max-height: 88vh;
-  object-fit: contain;
-  display: none;
-  background: #0b1220;
-}
+
 
 @media (max-width: 991px) {
   .hero-layout {
@@ -418,20 +534,8 @@ h1 {
     width: 150px;
   }
 
-  .playables-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .thumb-grid {
-    gap: 10px;
-  }
-
-  .playable-thumb {
-    width: 145px;
-  }
-
-  .playable-still {
-    width: 145px;
+  .playable-card {
+    width: 160px;
   }
 }
 
@@ -486,41 +590,31 @@ h1 {
     font-size: 0.88rem;
   }
 
-  .playables-grid {
-    gap: 14px;
+  .game-head {
+    padding: 14px 14px 12px;
   }
 
-  .slot-header {
-    padding: 12px;
+  .game-icon {
+    width: 46px;
+    height: 46px;
   }
 
-  .game-title {
-    align-items: flex-start;
-    gap: 8px;
+  .game-name {
+    font-size: 1.25rem;
   }
 
-  .game-title span {
-    font-size: 1.12rem;
-    line-height: 1.22;
+  .card-row {
+    padding: 12px 14px 16px;
+    gap: 12px;
   }
 
-  .thumb-grid {
-    padding: 12px;
-    gap: 9px;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
+  .playable-card {
+    width: min(42vw, 160px);
   }
 
-  .playable-thumb,
-  .playable-still {
-    width: min(41vw, 158px);
-    border-radius: 12px;
-    scroll-snap-align: start;
-  }
-
-  .playable-thumb::after {
-    width: 40px;
-    height: 40px;
+  .hero-stat {
+    min-width: 0;
+    flex: 1;
   }
 
   .further-games {
