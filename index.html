@@ -4,48 +4,49 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Antonia Rohne – Playable Ad Developer</title>
-    <meta name="description" content="Playable ad portfolio of Antonia Rohne – Unity playable ads for idle, arcade and casual mobile games." />
-    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <meta name="description" content="Playable ad portfolio of Antonia Rohne – interactive Unity ads for idle, survival and sports games." />
+    <link rel="preload" href="fonts/web/Montserrat.woff" as="font" type="font/woff" crossorigin />
     <link rel="stylesheet" href="css/fontAwesome.css" />
     <link rel="stylesheet" href="css/playables.css" />
   </head>
   <body>
-    <div class="bg-layer bg-layer-a"></div>
-    <div class="bg-layer bg-layer-b"></div>
-    <main class="container page-wrap">
-      <header class="hero-panel">
-        <div class="hero-layout">
-          <div class="hero-main">
-            <p class="eyebrow">Antonia Rohne</p>
-            <h1>Playable Ad Developer</h1>
-            <p class="hero-copy">
-              I build playable ads in Unity – from 2D to 3D, hyper-casual to casual. Every playable below is the real build and can be played right here.
-            </p>
-            <p class="hero-tech">Unity · Unity Playworks · C#</p>
-            <div class="hero-stats" id="heroStats"></div>
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+
+    <main class="page">
+      <header class="hero" id="top">
+        <div class="hero-text">
+          <p class="eyebrow">Antonia Rohne</p>
+          <h1><span class="grad">Playable Ad</span><br />Developer</h1>
+          <p class="tagline">Interactive Unity ads for idle, survival &amp; sports games.</p>
+          <div class="hero-stats" id="heroStats"></div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#games">See playables <i class="fa fa-arrow-down"></i></a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/antonia-rohne" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i> LinkedIn</a>
           </div>
-          <figure class="hero-photo-wrap">
-            <img
-              src="playables/Icons/profile.webp"
-              alt="Portrait of Antonia Rohne"
-              class="hero-photo"
-              onerror="this.style.display='none';"
-            />
-            <a class="hero-cta" href="https://www.linkedin.com/in/antonia-rohne" target="_blank" rel="noopener">
-              <i class="fa fa-linkedin"></i> LinkedIn
-            </a>
-          </figure>
         </div>
+        <figure class="hero-photo">
+          <img src="playables/Icons/profile.webp" alt="Portrait of Antonia Rohne" onerror="this.parentElement.style.display='none';" />
+        </figure>
       </header>
 
-      <nav class="game-nav" id="gameNav" aria-label="Jump to game"></nav>
+      <section class="games-picker" aria-label="Games">
+        <h2 class="section-label">Games</h2>
+        <nav class="game-tiles" id="gameNav"></nav>
+      </section>
 
       <div id="games"></div>
 
-      <section class="further-games">
-        <h2>Also worked on</h2>
-        <ul id="furtherGames"></ul>
+      <section class="further">
+        <h2 class="section-label">Also worked on</h2>
+        <ul class="game-tiles game-tiles-static" id="furtherGames"></ul>
       </section>
+
+      <footer class="footer">
+        <span>© Antonia Rohne</span>
+        <a href="https://www.linkedin.com/in/antonia-rohne" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#top">Back to top ↑</a>
+      </footer>
     </main>
 
     <dialog id="playableDialog" class="playable-dialog">

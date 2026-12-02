@@ -13,14 +13,14 @@
   };
 
   const games = data.games.filter((g) => g.playables && g.playables.length);
-  const playableCount = games.reduce((sum, g) => sum + g.playables.length, 0);
 
   // Hero stats
+  const studios = new Set(games.map((g) => g.studio).filter(Boolean));
   if (statsRoot) {
     [
-      [playableCount, "Playables"],
+      ["5+", "Years in playables"],
       [games.length + (data.furtherGames || []).length, "Games"],
-      ["5+", "Years"]
+      [studios.size, "Studios"]
     ].forEach(([value, label]) => {
       const stat = el("div", "hero-stat");
       stat.append(el("strong", "", String(value)), el("span", "", label));
@@ -28,16 +28,32 @@
     });
   }
 
-  // Game navigation chips
+  const tile = (tag, name, iconSrc) => {
+    const t = el(tag, "game-tile");
+    const img = el("img");
+    img.src = iconSrc;
+    img.alt = "";
+    img.loading = "lazy";
+    t.append(img, el("span", "", name));
+    return t;
+  };
+
+  // Game navigation tiles – jump to the game's section
   games.forEach((game) => {
     if (!navRoot) return;
-    const chip = el("a", "game-chip");
-    chip.href = "#" + game.id;
-    const icon = el("img");
-    icon.src = game.icon;
-    icon.alt = "";
-    chip.append(icon, el("span", "", game.name));
-    navRoot.append(chip);
+    const t = tile("a", game.name, game.icon);
+    t.href = "#" + game.id;
+    t.addEventListener("click", (e) => {
+      const target = document.getElementById(game.id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", "#" + game.id);
+      target.classList.remove("flash");
+      void target.offsetWidth;
+      target.classList.add("flash");
+    });
+    navRoot.append(t);
   });
 
   // Game sections
@@ -54,7 +70,6 @@
     const meta = el("div", "game-meta");
     if (game.studio) meta.append(el("span", "meta-studio", game.studio));
     (game.tags || []).forEach((t) => meta.append(el("span", "tag", t)));
-    meta.append(el("span", "tag tag-count", game.playables.length + (game.playables.length === 1 ? " playable" : " playables")));
     titles.append(meta);
     head.append(icon, titles);
     section.append(head);
@@ -89,13 +104,7 @@
 
   // Further games
   (data.furtherGames || []).forEach((g) => {
-    if (!furtherRoot) return;
-    const li = el("li");
-    const icon = el("img", "further-game-icon");
-    icon.src = g.icon;
-    icon.alt = "";
-    li.append(icon, el("span", "", g.name));
-    furtherRoot.append(li);
+    if (furtherRoot) furtherRoot.append(tile("li", g.name, g.icon));
   });
 
   // Dialog
